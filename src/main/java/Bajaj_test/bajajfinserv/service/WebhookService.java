@@ -22,7 +22,6 @@ public class WebhookService {
 
         String url = "https://bfhldevapigw.healthrx.co.in/hiring/generateWebhook/JAVA";
 
-        // Step 1: Create request body
         RequestDto request = new RequestDto();
         request.setName("John Doe");
         request.setRegNo("REG12347");
@@ -33,7 +32,6 @@ public class WebhookService {
 
         HttpEntity<RequestDto> entity = new HttpEntity<>(request, headers);
 
-        // Step 2: Call API
         ResponseEntity<ResponseDto> response = restTemplate.postForEntity(
                 url, entity, ResponseDto.class);
 
@@ -42,10 +40,8 @@ public class WebhookService {
         System.out.println("Webhook URL: " + responseBody.getWebhook());
         System.out.println("Access Token: " + responseBody.getAccessToken());
 
-        // Step 3: Solve SQL (IMPORTANT)
         String finalQuery = solveSql();
 
-        // Step 4: Send result
         sendFinalQuery(responseBody.getWebhook(), responseBody.getAccessToken(), finalQuery);
     }
 
